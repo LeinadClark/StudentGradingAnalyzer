@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grading Analysis</title>
+  <!-- Pixel font for headers and controls -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- External CSS file -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js library from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student Grading Analysis</h1>
+    </header>
+    <div class="controls">
+      <input type="file" id="csvFileInput" accept=".csv">
+      <button id="processBtn">Process Data</button>
+      <button id="exportBtn">Export Data</button>
+      <button id="toggleScaleBtn">Zoom Mode</button>
+      <button id="infoBtn">Calculation Info</button>
+    </div>
+    <div class="chart-container">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="summary">
+      <h2>Summary</h2>
+      <div id="summaryOutput"></div>
+    </div>
+    <footer>
+      <p>Prelim Grade Calculator © 2025. Developed by Leinad Clark. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Modal for Calculation Info -->
+  <div id="calcModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2>How the Averages are Calculated</h2>
+      <p>
+        The average total score for each Parent Education Level is determined by following these steps:
+      </p>
+      <ol>
+        <li>
+          <strong>Group the Data:</strong><br>
+          All records are grouped based on the <em>Parent_Education_Level</em> field.
+        </li>
+        <li>
+          <strong>Sum the Scores:</strong><br>
+          For each group, add together all valid <em>Total_Score</em> values.
+          <div class="calc-info-box">
+            <p><strong>Sum = Score₁ + Score₂ + … + Scoreₙ</strong></p>
+          </div>
+        </li>
+        <li>
+          <strong>Calculate the Average:</strong><br>
+          Divide the sum by the number of valid scores in that group.
+          <div class="calc-info-box">
+            <p><strong>Average = Sum / Count</strong></p>
+          </div>
+        </li>
+      </ol>
+      <h3>Example</h3>
+      <div class="calc-info-box">
+        <p>If the "High School" group has scores: 80, 90, and 70:</p>
+        <p>Sum = 80 + 90 + 70 = 240</p>
+        <p>Count = 3</p>
+        <p>Average = 240 / 3 = 80</p>
+      </div>
+      <p>
+        Note: Any missing or invalid data is automatically ignored to maintain accuracy.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
